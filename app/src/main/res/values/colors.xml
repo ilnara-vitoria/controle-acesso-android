@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="blue_primary">#1565C0</color>
-    <color name="blue_dark">#0D47A1</color>
-    <color name="green_entry">#1E8E3E</color>
-    <color name="red_exit">#D32F2F</color>
-    <color name="background_app">#F4F6FA</color>
+    <color name="blue_primary">#2457A6</color>
+    <color name="blue_dark">#173A73</color>
+    <color name="teal_support">#0F766E</color>
+    <color name="green_entry">#1F8A4C</color>
+    <color name="red_exit">#B91C1C</color>
+    <color name="alert_background">#FEF2F2</color>
+    <color name="alert_border">#FECACA</color>
+    <color name="background_app">#F6F8FB</color>
+    <color name="surface_card">#FFFFFF</color>
     <color name="white">#FFFFFF</color>
-    <color name="text_primary">#1F2937</color>
-    <color name="text_secondary">#6B7280</color>
-    <color name="border_color">#D9E0EA</color>
+    <color name="text_primary">#172033</color>
+    <color name="text_secondary">#667085</color>
+    <color name="border_color">#D6DEE8</color>
 </resources>

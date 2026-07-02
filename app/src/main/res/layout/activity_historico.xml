@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_app"
     android:fillViewport="true">
 
     <LinearLayout
@@ -12,7 +12,7 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="160dp"
+            android:layout_height="150dp"
             android:background="@drawable/bg_header"
             android:gravity="center"
             android:orientation="vertical"
@@ -21,16 +21,17 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Histórico de Acessos"
+                android:text="@string/history_title"
                 android:textColor="@color/white"
-                android:textSize="26sp"
+                android:textSize="25sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Consulta de entradas e saídas"
+                android:gravity="center"
+                android:text="@string/history_subtitle"
                 android:textColor="@color/white"
                 android:textSize="14sp" />
         </LinearLayout>
@@ -45,15 +46,16 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_card"
+                android:elevation="2dp"
                 android:orientation="vertical"
                 android:padding="16dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Pesquisar pessoa"
-                    android:textStyle="bold"
-                    android:textColor="@color/text_primary" />
+                    android:text="@string/search_label"
+                    android:textColor="@color/text_primary"
+                    android:textStyle="bold" />
 
                 <EditText
                     android:id="@+id/etPesquisa"
@@ -61,18 +63,45 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:background="@drawable/bg_input"
-                    android:hint="Nome ou documento"
-                    android:padding="14dp" />
+                    android:hint="@string/search_hint"
+                    android:importantForAutofill="no"
+                    android:inputType="text"
+                    android:minHeight="48dp"
+                    android:padding="14dp"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary" />
 
-                <Button
-                    android:id="@+id/btnFiltrar"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:background="@drawable/bg_button_blue"
-                    android:text="Filtrar"
-                    android:textAllCaps="false"
-                    android:textColor="@color/white" />
+                    android:orientation="horizontal"
+                    tools:ignore="ButtonStyle">
+
+                    <Button
+                        android:id="@+id/btnFiltrar"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_button_blue"
+                        android:minHeight="48dp"
+                        android:text="@string/action_filter"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white" />
+
+                    <Button
+                        android:id="@+id/btnLimpar"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_button_teal"
+                        android:minHeight="48dp"
+                        android:text="@string/action_clear"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white" />
+                </LinearLayout>
             </LinearLayout>
 
             <LinearLayout
@@ -80,34 +109,63 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:background="@drawable/bg_card"
+                android:elevation="2dp"
                 android:orientation="vertical"
                 android:padding="16dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Registros"
+                    android:text="@string/records_title"
+                    android:textColor="@color/text_primary"
                     android:textSize="20sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/text_primary" />
+                    android:textStyle="bold" />
 
                 <TextView
-                    android:id="@+id/tvHistorico"
+                    android:id="@+id/tvTotalHistorico"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/history_count_empty"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/tvHistoricoVazio"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
+                    android:text="@string/history_empty"
                     android:textColor="@color/text_secondary"
-                    android:textSize="15sp"
-                    android:text="João Silva (Servidor) - Entrada - 08:10&#10;Maria Souza (Visitante) - Saída - 12:03&#10;Carlos Lima (Terceirizado) - Entrada - 13:15&#10;Ana Pereira (Servidora) - Saída - 17:45" />
+                    android:textSize="15sp" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvHistorico"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:nestedScrollingEnabled="false" />
             </LinearLayout>
+
+            <Button
+                android:id="@+id/btnExportarCsv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_button_green"
+                android:minHeight="48dp"
+                android:text="@string/action_export_csv"
+                android:textAllCaps="false"
+                android:textColor="@color/white" />
 
             <Button
                 android:id="@+id/btnVoltar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:backgroundTint="@color/blue_primary"
-                android:text="Voltar"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_button_blue"
+                android:minHeight="48dp"
+                android:text="@string/action_back"
                 android:textAllCaps="false"
                 android:textColor="@color/white" />
         </LinearLayout>

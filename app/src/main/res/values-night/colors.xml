@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="blue_primary">#7EA7F2</color>
+    <color name="blue_dark">#102A52</color>
+    <color name="teal_support">#5EEAD4</color>
+    <color name="green_entry">#22C55E</color>
+    <color name="red_exit">#F87171</color>
+    <color name="alert_background">#3B1717</color>
+    <color name="alert_border">#7F1D1D</color>
+    <color name="background_app">#101828</color>
+    <color name="surface_card">#182230</color>
+    <color name="white">#FFFFFF</color>
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#CBD5E1</color>
+    <color name="border_color">#334155</color>
+</resources>

@@ -1,0 +1,191 @@
+classDiagram
+    class LoginActivity {
+        -EditText etUsuario
+        -EditText etSenha
+        -Button btnEntrar
+        -AuthService authService
+        +onCreate(Bundle)
+    }
+
+    class MainActivity {
+        -AccessControlService service
+        -AccessRecordAdapter accessRecordAdapter
+        -String fotoUri
+        +onCreate(Bundle)
+        +onResume()
+        -registrarEntrada()
+        -confirmarSaida(AccessRecord)
+        -registrarSaida(Long)
+        -carregarPainel()
+        -solicitarFoto()
+    }
+
+    class HistoricoActivity {
+        -AccessControlService service
+        -AccessRecordAdapter historicoAdapter
+        -List~AccessRecord~ registrosAtuais
+        +onCreate(Bundle)
+        -carregarHistorico(String)
+        -atualizarHistorico(List~AccessRecord~)
+        -exportarCsv()
+    }
+
+    class PhotoCaptureActivity {
+        -PreviewView previewCamera
+        -ImageCapture imageCapture
+        +onCreate(Bundle)
+        -iniciarCamera()
+        -capturarFoto()
+        -criarArquivoFoto() File
+    }
+
+    class AccessRecordAdapter {
+        -List~AccessRecord~ records
+        -Function onOpenRecordClick
+        +submitList(List~AccessRecord~)
+        +onCreateViewHolder(ViewGroup, Int)
+        +onBindViewHolder(AccessRecordViewHolder, Int)
+    }
+
+    class ServiceLocator {
+        +accessControlService(Context) AccessControlService
+        +authService() AuthService
+    }
+
+    class AuthService {
+        <<interface>>
+        +autenticar(String, String) Boolean
+    }
+
+    class LocalAuthService {
+        +autenticar(String, String) Boolean
+    }
+
+    class AccessControlService {
+        <<interface>>
+        +registrarEntrada(AccessEntryInput) AccessOperationResult~AccessRecord~
+        +registrarSaida(String) AccessOperationResult~AccessRecord~
+        +registrarSaida(Long) AccessOperationResult~AccessRecord~
+        +listarAcessosAbertos() List~AccessRecord~
+        +listarHistorico() List~AccessRecord~
+        +pesquisarHistorico(String) List~AccessRecord~
+        +obterResumoDiario() AccessDailySummary
+    }
+
+    class LocalAccessControlService {
+        -AccessRepository repository
+        -Long maxVisitDurationMillis
+        +registrarEntrada(AccessEntryInput) AccessOperationResult~AccessRecord~
+        +registrarSaida(String) AccessOperationResult~AccessRecord~
+        +registrarSaida(Long) AccessOperationResult~AccessRecord~
+        +obterResumoDiario() AccessDailySummary
+    }
+
+    class AccessRepository {
+        <<interface>>
+        +save(AccessRecord) AccessRecord
+        +closeRecord(AccessRecord, Long) AccessRecord
+        +getById(Long) AccessRecord
+        +findOpenByDocument(String) AccessRecord
+        +getOpenRecords() List~AccessRecord~
+        +getAllRecords() List~AccessRecord~
+        +search(String) List~AccessRecord~
+        +deleteById(Long) Boolean
+    }
+
+    class RoomAccessRepository {
+        -AccessRecordDao dao
+        +save(AccessRecord) AccessRecord
+        +closeRecord(AccessRecord, Long) AccessRecord
+        +getById(Long) AccessRecord
+        +findOpenByDocument(String) AccessRecord
+        +getOpenRecords() List~AccessRecord~
+        +getAllRecords() List~AccessRecord~
+        +search(String) List~AccessRecord~
+        +deleteById(Long) Boolean
+    }
+
+    class AppDatabase {
+        +accessRecordDao() AccessRecordDao
+        +getInstance(Context) AppDatabase
+    }
+
+    class AccessRecordDao {
+        <<interface>>
+        +insert(AccessRecord) Long
+        +closeRecord(Long, Long) Int
+        +getById(Long) AccessRecord
+        +deleteById(Long) Int
+        +findOpenByDocument(String) AccessRecord
+        +getOpenRecords() List~AccessRecord~
+        +getAllRecords() List~AccessRecord~
+        +search(String) List~AccessRecord~
+    }
+
+    class AccessRecord {
+        +Long id
+        +String nome
+        +String documento
+        +String tipoPessoa
+        +String setorDestino
+        +String motivo
+        +String fotoUri
+        +Long entradaEm
+        +Long saidaEm
+    }
+
+    class AccessEntryInput {
+        +String nome
+        +String documento
+        +String tipoPessoa
+        +String setorDestino
+        +String motivo
+        +String fotoUri
+    }
+
+    class AccessDailySummary {
+        +Int openCount
+        +Int entriesToday
+        +Int exitsToday
+        +Int overLimitCount
+    }
+
+    class CsvReportExporter {
+        +export(Context, List~AccessRecord~) Uri
+    }
+
+    class AccessFormatters {
+        +dateTime(Long) String
+        +elapsedTime(Long, Long) String
+        +isOverLimit(AccessRecord, Long) Boolean
+        +status(AccessRecord) String
+    }
+
+    class AccessOperationResult~T~ {
+        +Boolean success
+        +String message
+        +T data
+    }
+
+    LoginActivity --> AuthService
+    LocalAuthService ..|> AuthService
+    MainActivity --> AccessControlService
+    MainActivity --> AccessRecordAdapter
+    MainActivity --> PhotoCaptureActivity
+    HistoricoActivity --> AccessControlService
+    HistoricoActivity --> AccessRecordAdapter
+    HistoricoActivity --> CsvReportExporter
+    AccessRecordAdapter --> AccessRecord
+    AccessRecordAdapter --> AccessFormatters
+    ServiceLocator --> LocalAuthService
+    ServiceLocator --> LocalAccessControlService
+    LocalAccessControlService ..|> AccessControlService
+    LocalAccessControlService --> AccessRepository
+    RoomAccessRepository ..|> AccessRepository
+    RoomAccessRepository --> AccessRecordDao
+    AppDatabase --> AccessRecordDao
+    AccessRecordDao --> AccessRecord
+    AccessControlService --> AccessEntryInput
+    AccessControlService --> AccessDailySummary
+    AccessControlService --> AccessOperationResult
+    AccessOperationResult --> AccessRecord

@@ -1,3 +1,98 @@
 <resources>
-    <string name="app_name">Controle Acesso</string>
+    <string name="app_name">Controle de Acesso</string>
+
+    <string name="screen_title_control">Controle de Acesso</string>
+    <string name="login_subtitle_sre">Superintend&#234;ncia Regional de Ensino</string>
+    <string name="login_card_title">Entrar</string>
+    <string name="login_card_subtitle">Acesso do respons&#225;vel pela recep&#231;&#227;o</string>
+    <string name="label_user">Usu&#225;rio</string>
+    <string name="hint_user">Digite seu usu&#225;rio</string>
+    <string name="label_password">Senha</string>
+    <string name="hint_password">Digite sua senha</string>
+
+    <string name="main_subtitle">Entrada, destino e sa&#237;da de pessoas</string>
+    <string name="summary_current">Resumo atual</string>
+    <string name="summary_empty_people">Nenhuma pessoa no pr&#233;dio</string>
+    <string name="summary_no_alert">Nenhum alerta de perman&#234;ncia</string>
+    <string name="summary_today_joined">%1$s &#8226; %2$s</string>
+    <string name="form_title">Registrar movimenta&#231;&#227;o</string>
+    <string name="label_full_name">Nome completo</string>
+    <string name="hint_full_name">Nome da pessoa</string>
+    <string name="label_document">Documento</string>
+    <string name="hint_document">CPF, RG ou matr&#237;cula</string>
+    <string name="label_person_type">Tipo de pessoa</string>
+    <string name="label_sector">Setor de destino</string>
+    <string name="label_reason">Motivo</string>
+    <string name="hint_reason">Ex.: atendimento, reuni&#227;o, entrega</string>
+    <string name="label_photo">Foto do visitante</string>
+    <string name="photo_optional">Opcional para a apresenta&#231;&#227;o, salva junto ao registro.</string>
+    <string name="photo_content_description">Foto da pessoa cadastrada</string>
+    <string name="action_take_photo">Tirar foto</string>
+    <string name="action_remove_photo">Remover foto</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_entry">Entrada</string>
+    <string name="open_access_title">Acessos em aberto</string>
+    <string name="open_access_instruction">Toque em um registro para confirmar a sa&#237;da.</string>
+    <string name="open_access_empty">Nenhum acesso aberto.</string>
+    <string name="action_history">Ver hist&#243;rico</string>
+
+    <string name="history_title">Hist&#243;rico de Acessos</string>
+    <string name="history_subtitle">Consulta por pessoa, documento ou setor</string>
+    <string name="search_label">Pesquisar</string>
+    <string name="search_hint">Nome, documento, setor ou motivo</string>
+    <string name="action_filter">Filtrar</string>
+    <string name="action_clear">Limpar</string>
+    <string name="action_export_csv">Exportar CSV</string>
+    <string name="records_title">Registros</string>
+    <string name="history_count_empty">Nenhum registro encontrado</string>
+    <string name="history_empty">Sem registros para exibir.</string>
+    <string name="action_back">Voltar</string>
+    <string name="export_empty">N&#227;o h&#225; registros para exportar.</string>
+    <string name="export_error">N&#227;o foi poss&#237;vel gerar o CSV.</string>
+    <string name="share_report_title">Compartilhar relat&#243;rio de acessos</string>
+
+    <string name="record_name_type">%1$s (%2$s)</string>
+    <string name="record_document">Documento: %s</string>
+    <string name="record_sector">Setor: %s</string>
+    <string name="record_entry">Entrada: %s</string>
+    <string name="record_status_duration">%1$s &#8226; %2$s</string>
+    <string name="record_over_limit">Alerta: perman&#234;ncia acima de 4h</string>
+    <string name="record_click_to_exit">Registrar sa&#237;da de %s</string>
+    <string name="record_history_description">Registro de acesso de %s</string>
+    <string name="confirm_exit_title">Confirmar sa&#237;da?</string>
+    <string name="confirm_exit_message">Finalizar o acesso de %1$s ao setor %2$s?</string>
+    <string name="confirm_exit_positive">Confirmar sa&#237;da</string>
+    <string name="confirm_exit_negative">Cancelar</string>
+    <string name="camera_permission_denied">Permiss&#227;o de c&#226;mera negada.</string>
+    <string name="camera_open_error">N&#227;o foi poss&#237;vel abrir a c&#226;mera.</string>
+    <string name="camera_capture_error">N&#227;o foi poss&#237;vel salvar a foto.</string>
+    <string name="camera_preview_description">Pr&#233;via da c&#226;mera para foto do visitante</string>
+
+    <string name="summary_load_error">N&#227;o foi poss&#237;vel carregar o resumo</string>
+    <string name="retry_later">Tente novamente em alguns instantes.</string>
+
+    <plurals name="people_in_building">
+        <item quantity="one">%d pessoa no pr&#233;dio</item>
+        <item quantity="other">%d pessoas no pr&#233;dio</item>
+    </plurals>
+
+    <plurals name="entries_today">
+        <item quantity="one">%d entrada hoje</item>
+        <item quantity="other">%d entradas hoje</item>
+    </plurals>
+
+    <plurals name="exits_today">
+        <item quantity="one">%d sa&#237;da hoje</item>
+        <item quantity="other">%d sa&#237;das hoje</item>
+    </plurals>
+
+    <plurals name="over_limit_alerts">
+        <item quantity="one">%d acima de 4h de perman&#234;ncia</item>
+        <item quantity="other">%d acima de 4h de perman&#234;ncia</item>
+    </plurals>
+
+    <plurals name="history_records_found">
+        <item quantity="one">%d registro encontrado</item>
+        <item quantity="other">%d registros encontrados</item>
+    </plurals>
 </resources>

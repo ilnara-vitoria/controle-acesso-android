@@ -6,30 +6,33 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.controleacesso.service.AuthService
 
 class LoginActivity : AppCompatActivity() {
-
     private lateinit var etUsuario: EditText
     private lateinit var etSenha: EditText
     private lateinit var btnEntrar: Button
+    private lateinit var authService: AuthService
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
+
+        authService = ServiceLocator.authService()
 
         etUsuario = findViewById(R.id.etUsuario)
         etSenha = findViewById(R.id.etSenha)
         btnEntrar = findViewById(R.id.btnEntrar)
 
         btnEntrar.setOnClickListener {
-            val usuario = etUsuario.text.toString().trim()
-            val senha = etSenha.text.toString().trim()
+            val usuario = etUsuario.text.toString()
+            val senha = etSenha.text.toString()
 
-            if (usuario.isEmpty() || senha.isEmpty()) {
-                Toast.makeText(this, "Preencha usuário e senha", Toast.LENGTH_SHORT).show()
+            if (authService.autenticar(usuario, senha)) {
+                startActivity(Intent(this, MainActivity::class.java))
+                finish()
             } else {
-                val intent = Intent(this, MainActivity::class.java)
-                startActivity(intent)
+                Toast.makeText(this, "Preencha usu\u00e1rio e senha.", Toast.LENGTH_SHORT).show()
             }
         }
     }
