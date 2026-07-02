@@ -10,6 +10,16 @@ class LocalAccessControlService(
 ) : AccessControlService {
     private val maxVisitDurationMillis = 4 * 60 * 60 * 1000L
 
+    override suspend fun garantirHistoricoFicticio() {
+        if (repository.getAllRecords().isNotEmpty()) {
+            return
+        }
+
+        historicoFicticio().forEach { record ->
+            repository.save(record)
+        }
+    }
+
     override suspend fun registrarEntrada(
         input: AccessEntryInput
     ): AccessOperationResult<AccessRecord> {
@@ -152,5 +162,87 @@ class LocalAccessControlService(
             exitsToday = saidasHoje,
             overLimitCount = acimaDoLimite
         )
+    }
+
+    private fun historicoFicticio(): List<AccessRecord> {
+        val agora = now()
+        val hoje = inicioDoDia(agora)
+        val ontem = hoje - UM_DIA_MILLIS
+        val anteontem = hoje - (2 * UM_DIA_MILLIS)
+
+        return listOf(
+            AccessRecord(
+                nome = "Jo\u00e3o Pedro Alves",
+                documento = "023.653.616-84",
+                tipoPessoa = "Visitante",
+                setorDestino = "Financeiro",
+                motivo = "Atendimento agendado",
+                entradaEm = hoje + hora(8, 5),
+                saidaEm = hoje + hora(8, 42)
+            ),
+            AccessRecord(
+                nome = "Ana Carolina Costa",
+                documento = "48.219.774-0",
+                tipoPessoa = "Fornecedor",
+                setorDestino = "Tecnologia da Informa\u00e7\u00e3o",
+                motivo = "Entrega de equipamentos",
+                entradaEm = hoje + hora(9, 20),
+                saidaEm = hoje + hora(10, 5)
+            ),
+            AccessRecord(
+                nome = "Maria Eduarda Lima",
+                documento = "102.884.339-11",
+                tipoPessoa = "Servidor",
+                setorDestino = "Recursos Humanos",
+                motivo = "Reuni\u00e3o administrativa",
+                entradaEm = ontem + hora(9, 10),
+                saidaEm = ontem + hora(10, 35)
+            ),
+            AccessRecord(
+                nome = "Roberto Nunes",
+                documento = "31.665.442-5",
+                tipoPessoa = "Terceirizado",
+                setorDestino = "Transporte Escolar",
+                motivo = "Manuten\u00e7\u00e3o preventiva",
+                entradaEm = anteontem + hora(14, 10),
+                saidaEm = anteontem + hora(16, 40)
+            ),
+            AccessRecord(
+                nome = "Patr\u00edcia Almeida",
+                documento = "075.991.430-02",
+                tipoPessoa = "Respons\u00e1vel",
+                setorDestino = "Documenta\u00e7\u00e3o",
+                motivo = "Solicita\u00e7\u00e3o de hist\u00f3rico escolar",
+                entradaEm = agora - (45 * 60 * 1000L),
+                saidaEm = null
+            ),
+            AccessRecord(
+                nome = "Diego Martins",
+                documento = "057.472.118-70",
+                tipoPessoa = "Visitante",
+                setorDestino = "Gabinete",
+                motivo = "Reuni\u00e3o com a coordena\u00e7\u00e3o",
+                entradaEm = agora - (5 * 60 * 60 * 1000L) - (15 * 60 * 1000L),
+                saidaEm = null
+            )
+        )
+    }
+
+    private fun inicioDoDia(timestamp: Long): Long {
+        return Calendar.getInstance().apply {
+            timeInMillis = timestamp
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+    }
+
+    private fun hora(hour: Int, minute: Int): Long {
+        return ((hour * 60L) + minute) * 60 * 1000L
+    }
+
+    companion object {
+        private const val UM_DIA_MILLIS = 24 * 60 * 60 * 1000L
     }
 }

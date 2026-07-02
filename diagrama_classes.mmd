@@ -63,6 +63,7 @@ classDiagram
 
     class AccessControlService {
         <<interface>>
+        +garantirHistoricoFicticio()
         +registrarEntrada(AccessEntryInput) AccessOperationResult~AccessRecord~
         +registrarSaida(String) AccessOperationResult~AccessRecord~
         +registrarSaida(Long) AccessOperationResult~AccessRecord~
@@ -75,6 +76,7 @@ classDiagram
     class LocalAccessControlService {
         -AccessRepository repository
         -Long maxVisitDurationMillis
+        +garantirHistoricoFicticio()
         +registrarEntrada(AccessEntryInput) AccessOperationResult~AccessRecord~
         +registrarSaida(String) AccessOperationResult~AccessRecord~
         +registrarSaida(Long) AccessOperationResult~AccessRecord~

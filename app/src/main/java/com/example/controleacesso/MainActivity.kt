@@ -224,6 +224,7 @@ class MainActivity : AppCompatActivity() {
     private fun carregarPainel() {
         lifecycleScope.launch {
             try {
+                service.garantirHistoricoFicticio()
                 val resumo = service.obterResumoDiario()
                 val registros = service.listarAcessosAbertos()
 

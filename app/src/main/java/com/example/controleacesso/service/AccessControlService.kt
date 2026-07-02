@@ -25,6 +25,7 @@ data class AccessOperationResult<T>(
 )
 
 interface AccessControlService {
+    suspend fun garantirHistoricoFicticio()
     suspend fun registrarEntrada(input: AccessEntryInput): AccessOperationResult<AccessRecord>
     suspend fun registrarSaida(documento: String): AccessOperationResult<AccessRecord>
     suspend fun registrarSaida(recordId: Long): AccessOperationResult<AccessRecord>

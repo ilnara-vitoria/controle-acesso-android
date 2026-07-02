@@ -75,6 +75,7 @@ class HistoricoActivity : AppCompatActivity() {
         lifecycleScope.launch {
             setLoading(true)
             try {
+                service.garantirHistoricoFicticio()
                 val registros = service.pesquisarHistorico(termo)
                 atualizarHistorico(registros)
             } catch (exception: Exception) {
